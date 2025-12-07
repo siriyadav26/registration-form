@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Registration Portal | Client-Side Only</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <!-- Floating Particles Background -->
+    <div class="bg-animation">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+        <div class="circle circle-4"></div>
+        <div class="pulse pulse-1"></div>
+        <div class="pulse pulse-2"></div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header with Animation -->
+        <header class="header animate__animated animate__fadeInDown">
+            <div class="logo-container">
+                <i class="fas fa-user-plus logo-icon"></i>
+                <h1 class="logo-text">Client<span>Register</span></h1>
+            </div>
+            <p class="tagline">All data stored locally in your browser - No server required!</p>
+            <div class="storage-info">
+                <i class="fas fa-database"></i>
+                <span id="storageCount">0</span> registrations stored
+            </div>
+        </header>
+        
+        <!-- Progress Steps -->
+        <div class="progress-container animate__animated animate__fadeIn">
+            <div class="progress-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Personal Info</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Account Details</div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Form Container -->
+        <div class="form-wrapper animate__animated animate__zoomIn">
+            <div class="form-header">
+                <h2><i class="fas fa-user-edit"></i> Create Your Account</h2>
+                <p>All data is stored locally in your browser using localStorage</p>
+            </div>
+            
+            <form id="registrationForm" class="needs-validation" novalidate>
+                <div class="form-grid">
+                    <!-- Personal Information Section -->
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-user-circle"></i> Personal Information</h3>
+                        
+                        <div class="input-group">
+                            <label for="firstName">
+                                <i class="fas fa-user"></i> First Name
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="text" id="firstName" name="firstName" required 
+                                       placeholder="Enter your first name">
+                                <i class="fas fa-check-circle validation-icon"></i>
+                            </div>
+                            <div class="error-message"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="lastName">
+                                <i class="fas fa-user"></i> Last Name
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="text" id="lastName" name="lastName" required 
+                                       placeholder="Enter your last name">
+                                <i class="fas fa-check-circle validation-icon"></i>
+                            </div>
+                            <div class="error-message"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="email" id="email" name="email" required 
+                                       placeholder="your.email@example.com">
+                                <i class="fas fa-check-circle validation-icon"></i>
+                            </div>
+                            <div class="error-message"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i> Phone Number
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="tel" id="phone" name="phone" required 
+                                       placeholder="+1 (555) 123-4567">
+                                <i class="fas fa-check-circle validation-icon"></i>
+                            </div>
+                            <div class="error-message"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Information Section -->
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-info-circle"></i> Additional Information</h3>
+                        
+                        <div class="input-group">
+                            <label for="dob">
+                                <i class="fas fa-birthday-cake"></i> Date of Birth
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="date" id="dob" name="dob" required>
+                                <i class="fas fa-check-circle validation-icon"></i>
+                            </div>
+                            <div class="error-message"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="country">
+                                <i class="fas fa-globe"></i> Country
+                            </label>
+                            <div class="input-with-icon">
+                                <select id="country" name="country" required>
+                                    <option value="">Select Country</option>
+                                    <option value="US">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="IN">India</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow"></i>
+                            </div>
+                            <div class="error-message"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="occupation">
+                                <i class="fas fa-briefcase"></i> Occupation
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="text" id="occupation" name="occupation" required 
+                                       placeholder="Your profession">
+                                <i class="fas fa-check-circle validation-icon"></i>
+                            </div>
+                            <div class="error-message"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="source">
+                                <i class="fas fa-bullhorn"></i> How did you hear about us?
+                            </label>
+                            <div class="input-with-icon">
+                                <select id="source" name="source">
+                                    <option value="">Select an option</option>
+                                    <option value="social">Social Media</option>
+                                    <option value="friend">Friend/Colleague</option>
+                                    <option value="search">Search Engine</option>
+                                    <option value="ad">Advertisement</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow"></i>
+                            </div>
+                            <div class="error-message"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Terms and Conditions -->
+                <div class="terms-section">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms" class="checkbox-label">
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#" class="terms-link" id="showTerms">Terms & Conditions</a> and 
+                            <a href="#" class="terms-link" id="showPrivacy">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <div class="error-message" id="termsError"></div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary btn-glow" id="resetBtn">
+                        <i class="fas fa-redo"></i> Clear Form
+                    </button>
+                    <button type="button" class="btn btn-warning btn-glow" id="viewDataBtn">
+                        <i class="fas fa-database"></i> View All Data
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-glow" id="submitBtn">
+                        <span class="btn-text">Submit Application</span>
+                        <i class="fas fa-paper-plane btn-icon"></i>
+                        <div class="btn-shine"></div>
+                    </button>
+                </div>
+                
+                <div class="form-footer">
+                    <p><i class="fas fa-info-circle"></i> All data is stored locally in your browser</p>
+                    <div class="security-note">
+                        <i class="fas fa-lock"></i> Your data never leaves your computer
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Live Preview Card -->
+        <div class="preview-card animate__animated animate__fadeInRight">
+            <div class="preview-header">
+                <h3><i class="fas fa-eye"></i> Live Preview</h3>
+                <div class="preview-badge">
+                    <i class="fas fa-badge-check"></i> Preview
+                </div>
+            </div>
+            <div class="preview-content">
+                <div class="preview-item">
+                    <span class="preview-label">Name:</span>
+                    <span id="previewName" class="preview-value">Not provided</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Email:</span>
+                    <span id="previewEmail" class="preview-value">Not provided</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Country:</span>
+                    <span id="previewCountry" class="preview-value">Not selected</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Occupation:</span>
+                    <span id="previewOccupation" class="preview-value">Not provided</span>
+                </div>
+            </div>
+            <div class="preview-stats">
+                <div class="stat-item">
+                    <i class="fas fa-database"></i>
+                    <span>Storage Used: <span id="storageUsed">0%</span></span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-save"></i>
+                    <span>Auto-save: <span class="auto-save-status">Enabled</span></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Viewer Modal -->
+        <div class="modal-overlay" id="dataModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-database"></i> All Stored Registrations</h3>
+                    <button class="close-modal" id="closeDataModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="data-controls">
+                        <button class="btn btn-small" id="exportData">
+                            <i class="fas fa-download"></i> Export JSON
+                        </button>
+                        <button class="btn btn-small btn-danger" id="clearAllData">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                    <div class="data-list" id="dataList">
+                        <!-- Data will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Terms Modal -->
+        <div class="modal-overlay" id="termsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-file-contract"></i> Terms & Conditions</h3>
+                    <button class="close-modal" id="closeTermsModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="terms-content">
+                        <p><strong>Client-Side Storage Agreement</strong></p>
+                        <p>By using this application, you acknowledge that:</p>
+                        <ul>
+                            <li>All data is stored locally in your browser's localStorage</li>
+                            <li>No data is sent to any server</li>
+                            <li>Data will persist until you clear browser data</li>
+                            <li>You can export your data anytime</li>
+                            <li>This is a demo application for educational purposes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading Modal -->
+        <div class="modal-overlay" id="loadingModal">
+            <div class="modal-content">
+                <div class="loader-container">
+                    <div class="spinner">
+                        <div class="spinner-circle"></div>
+                        <div class="spinner-circle"></div>
+                        <div class="spinner-circle"></div>
+                    </div>
+                    <h3>Saving Registration</h3>
+                    <p>Storing data locally in your browser...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Toast Container -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
